@@ -14,14 +14,13 @@ const { getJakartaNow } = require('./utils/timeHelper');
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
-const configuredFrontendOrigin = process.env.CORS_ORIGIN || 'http://localhost:3000';
+const corsOrigin = (process.env.CORS_ORIGIN)
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
-// Konfigurasi CORS untuk mengizinkan origin frontend (http://localhost:3000 & preview host)
-const allowedOrigins = new Set([
-  configuredFrontendOrigin,
-  'http://localhost:3000',
-  'http://127.0.0.1:3000'
-]);
+// Konfigurasi CORS untuk mengizinkan origin frontend (http://localhost:3000 & http://localhost:3001 & preview host)
+const allowedOrigins = new Set(corsOrigin);
 
 app.use(
   cors({
@@ -30,6 +29,7 @@ app.use(
       if (allowedOrigins.has(origin) || /\.e2b\.app$/.test(origin)) {
         return callback(null, true);
       }
+
       return callback(new Error('Origin tidak diizinkan oleh kebijakan CORS.'));
     },
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
@@ -112,7 +112,7 @@ async function startServer() {
     app.listen(PORT, '0.0.0.0', () => {
       const now = getJakartaNow();
       console.log(
-        `[Backend] REST API berjalan di http://0.0.0.0:${PORT} | Waktu Server: ${now.dateTime} WIB`
+        `[Backend] REST API berjalan di http://localhost:${PORT} | Waktu Server: ${now.dateTime} WIB`
       );
     });
   } catch (error) {

@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   btnLogout.addEventListener('click', () => {
     clearSession();
-    window.location.href = '/admin/login.html';
+    window.location.href = '/admin';
   });
 
   async function loadEmployees() {

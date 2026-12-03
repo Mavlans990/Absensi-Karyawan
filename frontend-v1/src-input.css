@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: #111111;
+    background-color: #FFF4E0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #FFF4E0;
+    background-image: radial-gradient(rgba(17, 17, 17, 0.13) 1.25px, transparent 1.25px);
+    background-size: 18px 18px;
+  }
+}
+
+@layer components {
+  .bg-retro-dots {
+    background-color: #FFF4E0;
+    /* background-image: radial-gradient(rgba(17, 17, 17, 0.15) 1.25px, transparent 1.25px); */
+    background-size: 16px 16px;
+  }
+
+  .bg-sig-grid {
+    background-color: #FFFFFF;
+    background-image:
+      linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .neo-card {
+    @apply rounded-2xl border-[3px] border-[#111111] bg-white shadow-neo-lg;
+  }
+
+  .neo-card-purple {
+    @apply rounded-2xl border-[3px] border-[#111111] bg-white shadow-neo-purple;
+  }
+
+  .neo-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border-[3px] border-[#111111] font-extrabold transition-transform duration-100 shadow-neo active:translate-x-[2px] active:translate-y-[2px] active:shadow-neo-sm disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .neo-btn-sm {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border-[2.5px] border-[#111111] font-extrabold transition-transform duration-100 shadow-neo-sm active:translate-x-[1px] active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .neo-input {
+    @apply w-full rounded-xl border-[3px] border-[#111111] bg-[#FFF8EC] px-4 py-3 text-sm font-semibold text-[#111111] placeholder-[#111111]/45 transition focus:bg-white focus:outline-none focus:shadow-neo-purple-sm;
+  }
+
+  .neo-input-white {
+    @apply w-full rounded-xl border-[3px] border-[#111111] bg-white px-4 py-3 text-sm font-bold text-[#111111] placeholder-[#111111]/40 shadow-neo-sm transition focus:outline-none focus:shadow-neo-purple-sm;
+  }
+
+  .neo-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border-[2px] border-[#111111] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wide;
+  }
+}
+
+/* Custom scrollbar rapi bergaya retro */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #FFF8EC;
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #111111;
+  border-radius: 9999px;
+}

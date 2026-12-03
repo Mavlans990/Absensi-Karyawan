@@ -77,7 +77,7 @@
 
     if (response.status === 401 && auth && redirectOn401) {
       clearSession();
-      window.location.href = '/admin/login.html';
+      window.location.href = '/admin/login';
       const err = new Error(payload.message || 'Sesi telah berakhir. Silakan login kembali.');
       err.status = 401;
       throw err;
@@ -96,7 +96,7 @@
   function requireAdminAuth() {
     const token = getToken();
     if (!token) {
-      window.location.replace('/admin/login.html');
+      window.location.replace('/admin/login');
       return false;
     }
     return true;

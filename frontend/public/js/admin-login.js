@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (existingToken) {
     try {
       await request('/admin/me', { auth: true, redirectOn401: false });
-      window.location.replace('/admin/index.html');
+      window.location.replace('/admin');
       return;
     } catch (_) {
       clearSession();
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       setSession(result.token, result.admin);
       showToast('Login berhasil! Mengalihkan ke dashboard...', 'success');
-      window.location.replace('/admin/index.html');
+      window.location.replace('/admin');
     } catch (error) {
       showLoginError(error.message || 'Gagal masuk. Periksa username dan kata sandi Anda.');
       submitBtn.disabled = false;

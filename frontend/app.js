@@ -3,10 +3,14 @@ const http = require('http');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const express = require('express');
+const expressLayouts = require("express-ejs-layouts");
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const BACKEND_URL = new URL(process.env.BACKEND_URL || 'http://127.0.0.1:4000');
+
+app.set("view engine", "ejs");
+app.set("views", __dirname);
 
 /**
  * Reverse proxy transparan untuk /api/* dan /uploads/* menuju Backend REST API (port 4000).
@@ -46,29 +50,41 @@ app.use('/api', proxyToBackend);
 app.use('/uploads', proxyToBackend);
 
 // Static assets publik (CSS, JS)
+app.use(expressLayouts);
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
 // Rute halaman utama (Form Absensi Publik)
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'user', 'index.html'));
+app.get("/", (req, res) => {
+  res.render("user/index", { layout: false });
 });
 
-app.get(['/user', '/user/index.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'user', 'index.html'));
-});
+// app.get('/', (req, res) => {
+//   res.sendFile(path.join(__dirname, 'user', 'index.html'));
+// });
 
 // Rute halaman Admin
-app.get(['/admin/login', '/admin/login.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'admin', 'login.html'));
+app.get("/admin/login", (req, res) => {
+  res.render("admin/login", { layout: false });
 });
 
-app.get(['/admin', '/admin/index.html', '/admin/absensi', '/admin/absensi.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'admin', 'index.html'));
+// app.get(['/admin/login', '/admin/login.html'], (req, res) => {
+//   res.sendFile(path.join(__dirname, 'admin', 'login.html'));
+// });
+app.get("/admin", (req, res) => {
+  res.render("admin/index", { layout: false });
 });
 
-app.get(['/admin/karyawan', '/admin/karyawan.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'admin', 'karyawan.html'));
+// app.get(['/admin', '/admin/index.html', '/admin/absensi', '/admin/absensi.html'], (req, res) => {
+//   res.sendFile(path.join(__dirname, 'admin', 'index.html'));
+// });
+
+app.get("/admin/karyawan", (req, res) => {
+  res.render("admin/karyawan", { layout: false });
 });
+
+// app.get(['/admin/karyawan', '/admin/karyawan.html'], (req, res) => {
+//   res.sendFile(path.join(__dirname, 'admin', 'karyawan.html'));
+// });
 
 // Static fallback untuk direktori user & admin
 app.use('/user', express.static(path.join(__dirname, 'user')));
@@ -76,9 +92,9 @@ app.use('/admin', express.static(path.join(__dirname, 'admin')));
 
 // Fallback 404 mengarah ke halaman utama
 app.use((req, res) => {
-  res.status(404).sendFile(path.join(__dirname, 'user', 'index.html'));
+  res.render("user/index", { layout: false });
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`[Frontend] Aplikasi Absensi Karyawan berjalan di http://0.0.0.0:${PORT}`);
+  console.log(`[Frontend] Aplikasi Absensi Karyawan berjalan di http://localhost:${PORT}`);
 });

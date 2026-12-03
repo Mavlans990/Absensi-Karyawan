@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Absensi Karyawan — Beranda Presensi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/public/css/tailwind.css" />
+</head>
+
+<body class="min-h-screen text-[#111111] flex flex-col">
+  <!-- HEADER ATAS SERAGAM (Neo-Brutalism Retro) -->
+  <header class="sticky top-0 z-40 border-b-[3px] border-[#111111] bg-[#FFC567]">
+    <div class="mx-auto flex max-w-xl items-center justify-between px-4 py-3">
+      <a href="/" class="flex items-center gap-3 group">
+        <div
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-[3px] border-[#111111] bg-white shadow-neo-sm transition-transform group-hover:-translate-y-0.5">
+          <svg class="h-6 w-6 text-[#00995E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold uppercase tracking-tight text-[#111111] sm:text-base leading-tight">
+            APLIKASI ABSENSI KARYAWAN
+          </h1>
+          <p class="text-xs font-semibold text-[#111111]/80">
+            Beranda Presensi
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <!-- <a href="/admin" title="Panel Admin Absensi" aria-label="Panel Admin Absensi"
+          class="flex h-10 w-10 items-center justify-center rounded-xl border-[3px] border-[#111111] bg-[#FB7DA8] text-[#111111] shadow-neo-sm transition hover:-translate-y-0.5">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </a> -->
+        <a href="/admin/login" title="Portal Masuk Admin" aria-label="Portal Masuk Admin"
+          class="flex h-10 w-10 items-center justify-center rounded-xl border-[3px] border-[#111111] bg-[#552CB7] text-white shadow-neo-sm transition hover:-translate-y-0.5">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="mx-auto w-full max-w-xl flex-1 px-4 pt-6 pb-28 space-y-6">
+    <!-- 1. HERO KARTU SINKRONISASI JAM SERVER -->
+    <section class="relative rounded-2xl border-[3px] border-[#111111] bg-[#FFC567] p-5 shadow-neo-purple">
+      <!-- Bintang Dekoratif Pink -->
+      <svg class="pointer-events-none absolute -left-3 -top-3.5 h-8 w-8 text-[#FB7DA8]" viewBox="0 0 32 32"
+        fill="currentColor" stroke="#111111" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M16 2.5l4.1 8.3 9.2 1.3-6.6 6.5 1.5 9.1L16 23.4 7.8 27.7l1.5-9.1-6.6-6.5 9.2-1.3L16 2.5z" />
+      </svg>
+
+      <!-- Badge WIB AKTIF! -->
+      <div
+        class="absolute -top-3.5 right-4 rotate-2 rounded-full border-[2.5px] border-[#111111] bg-[#00995E] px-3.5 py-1 text-xs font-extrabold uppercase text-white shadow-neo-sm flex items-center gap-1.5">
+        <span class="h-2 w-2 rounded-full bg-[#FFC567] border border-[#111111]"></span>
+        WIB AKTIF!
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span
+          class="rounded-full border-[2.5px] border-[#111111] bg-white px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wide ">
+          SINKRONISASI JAM SERVER
+        </span>
+        <span
+          class="inline-flex items-center gap-1.5 rounded-full border-[2px] border-[#111111] bg-[#FFF8EC] px-3 py-1 text-xs font-bold">
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Asia/Jakarta (WIB)
+        </span>
+      </div>
+
+      <!-- Kotak Jam Putih -->
+      <div class="mt-4 rounded-2xl border-[3px] border-[#111111] bg-white p-4 sm:p-5 shadow-neo">
+        <div class="flex items-baseline gap-2.5">
+          <span id="live-clock-time"
+            class="text-4xl font-extrabold tracking-tight text-[#111111] sm:text-5xl tabular-nums">
+            --:--:--
+          </span>
+          <span class="text-lg font-extrabold uppercase text-[#552CB7] sm:text-xl">WIB</span>
+        </div>
+
+        <div class="mt-2 flex items-center gap-2 text-sm font-bold text-[#111111]">
+          <svg class="h-4 w-4 shrink-0 text-[#FD5A46]" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span id="live-clock-date">Memuat tanggal server...</span>
+        </div>
+      </div>
+
+      <!-- Kotak Info Jadwal -->
+      <div class="mt-3.5 rounded-xl border-[2.5px] border-[#111111] bg-[#FFF8EC] p-3.5 space-y-1.5 text-xs font-bold">
+        <div class="flex items-center gap-2">
+          <span class="h-3 w-3 shrink-0 rounded-full border-[2px] border-[#111111] bg-[#00995E]"></span>
+          <span>Batas Masuk Tepat Waktu:
+            <strong class="text-[#00995E] font-extrabold">08:00 WIB</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="h-3 w-3 shrink-0 rounded-full border-[2px] border-[#111111] bg-[#FD5A46]"></span>
+          <span>Jam Pulang Dibuka:
+            <strong class="text-[#FD5A46] font-extrabold">15:00 WIB</strong></span>
+        </div>
+        <div id="live-schedule-indicator" class="pt-1 text-[11px] font-extrabold text-[#552CB7]">
+          Menyinkronkan jadwal presensi...
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM ABSENSI UTAMA -->
+    <form id="attendance-form" class="space-y-6" novalidate>
+      <!-- 2. TOGGLE ABSEN MASUK / ABSEN PULANG -->
+      <section class="neo-card p-4">
+        <div class="grid grid-cols-2 gap-3" role="tablist" aria-label="Pilih jenis absensi">
+          <button type="button" id="btn-type-masuk"
+            class="flex items-center justify-center gap-2.5 rounded-2xl border-[3px] border-[#111111] bg-[#00995E] px-4 py-3.5 text-sm font-extrabold uppercase text-white shadow-neo transition-all">
+            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+            </svg>
+            <span class="leading-tight text-left">ABSEN<br />MASUK</span>
+          </button>
+
+          <button type="button" id="btn-type-pulang"
+            class="flex items-center justify-center gap-2.5 rounded-2xl border-[3px] border-[#111111] bg-[#058CD7] px-4 py-3.5 text-sm font-extrabold uppercase text-white opacity-80 transition-all">
+            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            <span class="leading-tight text-left">ABSEN<br />PULANG</span>
+          </button>
+        </div>
+
+        <div id="attendance-rule-banner"
+          class="mt-3 flex items-start gap-2.5 rounded-xl border-[2px] border-[#111111] bg-[#FFF8EC] px-3.5 py-2.5 text-xs font-semibold text-[#111111]">
+          <span
+            class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[#552CB7] text-[10px] font-black text-[#552CB7]">i</span>
+          <span>Sistem mencatat presensi kedatangan pagi hari kerja
+            reguler.</span>
+        </div>
+      </section>
+
+      <!-- 3. PILIH KARYAWAN (Searchable Select + Daftar Kartu Karyawan) -->
+      <section class="neo-card relative p-5">
+        <!-- Bintang Dekoratif Kuning -->
+        <svg class="pointer-events-none absolute -right-3 -top-3.5 h-8 w-8 text-[#FFC567]" viewBox="0 0 32 32"
+          fill="currentColor" stroke="#111111" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M16 2.5l4.1 8.3 9.2 1.3-6.6 6.5 1.5 9.1L16 23.4 7.8 27.7l1.5-9.1-6.6-6.5 9.2-1.3L16 2.5z" />
+        </svg>
+
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold uppercase tracking-tight text-[#111111]">
+              PILIH KARYAWAN
+            </h2>
+            <p class="mt-0.5 text-xs font-medium text-[#111111]/75">
+              Cari berdasarkan Nama atau Kode ID Karyawan terdaftar
+            </p>
+          </div>
+          <span class="neo-pill bg-[#FB7DA8] text-[#111111] shrink-0">WAJIB DIISI</span>
+        </div>
+
+        <!-- Trigger / Kartu Karyawan Terpilih -->
+        <button type="button" id="employee-select-trigger" aria-expanded="true"
+          class="mt-3.5 flex w-full items-center justify-between gap-3 rounded-2xl border-[3px] border-[#111111] bg-[#FFF8EC] p-3.5 text-left shadow-neo transition hover:-translate-y-0.5">
+          <div id="employee-select-label" class="flex items-center gap-3 min-w-0">
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#111111] bg-white text-xs font-extrabold text-[#111111]">
+              ?
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold text-[#111111]/65 truncate">
+                Belum ada karyawan dipilih
+              </div>
+              <div class="text-xs font-semibold text-[#111111]/55">
+                Ketuk salah satu nama di bawah ini
+              </div>
+            </div>
+          </div>
+          <span
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-white text-[#111111]">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+          </span>
+        </button>
+
+        <!-- Panel Pencarian & Daftar Opsi Karyawan -->
+        <div id="employee-dropdown-panel" class="mt-3.5 space-y-2.5">
+          <div class="relative">
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#111111]"
+              fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" id="employee-search-input" placeholder="Cari nama atau kode (contoh: KRY-001)..."
+              autocomplete="off" class="neo-input pl-10 py-2.5" />
+          </div>
+
+          <div class="flex items-center justify-between px-1">
+            <span id="employee-count-info" class="text-[11px] font-bold text-[#111111]/70">
+              Memuat daftar karyawan...
+            </span>
+          </div>
+
+          <ul id="employee-options-list" role="listbox"
+            class="custom-scrollbar max-h-64 space-y-2.5 overflow-y-auto pr-1 pb-1"></ul>
+        </div>
+      </section>
+
+      <!-- 4. KANVAS TANDA TANGAN DIGITAL -->
+      <section class="neo-card-purple p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <svg class="h-5 w-5 text-[#552CB7]" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <h2 class="text-base font-extrabold uppercase tracking-tight text-[#111111]">
+                TANDA TANGAN DIGITAL
+              </h2>
+            </div>
+            <p class="mt-0.5 text-xs font-medium text-[#111111]/75">
+              Bubuhkan tanda tangan asli sebagai validasi fisik kehadiran
+            </p>
+          </div>
+
+          <button type="button" id="btn-clear-signature"
+            class="neo-btn-sm bg-[#FFC567] px-3.5 py-2 text-xs uppercase text-[#111111] shrink-0">
+            &#8635; RESET
+          </button>
+        </div>
+
+        <div class="relative mt-4 overflow-hidden rounded-2xl border-[3px] border-[#111111] bg-[#FFF8EC]">
+          <canvas id="signature-canvas" class="block h-48 w-full cursor-crosshair touch-none"></canvas>
+
+          <!-- Petunjuk Kanvas (tidak ikut terekspor ke PNG) -->
+          <div id="signature-placeholder"
+            class="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-xs font-semibold text-[#111111]/65">
+            <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
+            </svg>
+            <span>Sentuh &amp; tarik untuk tanda tangan</span>
+          </div>
+
+          <!-- Badge Status Kanvas -->
+          <div class="pointer-events-none absolute right-3 top-3">
+            <span id="signature-status-badge"
+              class="inline-block rounded-full border-[2px] border-[#111111] bg-white px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#111111]">
+              VALIDASI PRESENSI
+            </span>
+          </div>
+
+          <!-- Garis Batas Tanda Tangan -->
+          <!-- <div class="pointer-events-none absolute bottom-7 left-5 right-5 border-b-2 border-[#111111]/25"></div>
+          <p
+            class="pointer-events-none absolute bottom-2 inset-x-0 text-center text-[11px] font-semibold text-[#111111]/55">
+            Garis batas tanda tangan digital
+          </p>
+        </div> -->
+      </section>
+
+      <!-- PESAN ERROR / VALIDASI -->
+      <div id="form-error-alert"
+        class="hidden rounded-2xl border-[3px] border-[#111111] bg-[#FD5A46] px-4 py-3.5 text-sm font-extrabold text-white shadow-neo flex items-start gap-2.5">
+        <span
+          class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#111111] bg-[#FFC567] text-xs font-black text-[#111111]">!</span>
+        <span id="form-error-text"></span>
+      </div>
+
+      <!-- 5. TOMBOL KIRIM ABSENSI BESAR -->
+      <div class="space-y-2.5 text-center">
+        <button type="submit" id="btn-submit-attendance"
+          class="neo-btn w-full bg-[#FD5A46] hover:bg-[#f24d38] px-6 py-4 text-base sm:text-lg uppercase tracking-wide text-white">
+          <svg class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="btn-submit-label">KIRIM ABSENSI</span>
+        </button>
+
+        <p class="px-3 text-xs font-medium text-[#111111]/75">
+          Dengan menekan tombol, Anda menyatakan data waktu presensi adalah
+          benar.
+        </p>
+
+        <div class="pt-2">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border-[2px] border-[#111111] bg-white px-4 py-1 text-xs font-extrabold shadow-neo-sm">
+            <span class="h-2.5 w-2.5 rounded-full border border-[#111111] bg-[#00995E]"></span>
+            Server Terhubung (Asia/Jakarta)
+          </span>
+        </div>
+
+        <p class="pt-1 text-[11px] font-medium text-[#111111]/60">
+          &copy; Lanaaa &bull; Aplikasi Absensi Karyawan &bull; Kiosk &amp; Mobile Presensi
+        </p>
+      </div>
+    </form>
+  </main>
+
+  <!-- MODAL BUKTI ABSENSI (Mengikuti screen_bukti_absensi.png) -->
+  <div id="receipt-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 overflow-y-auto" role="dialog"
+    aria-modal="true" aria-labelledby="receipt-modal-title">
+    <div
+      class="relative my-auto w-full max-w-md rounded-2xl border-[3px] border-[#111111] bg-white p-5 sm:p-6 shadow-neo-lg">
+      <!-- Badge TERCATAT! miring kiri atas -->
+      <div
+        class="absolute -left-2 -top-3.5 -rotate-6 rounded-full border-[2.5px] border-[#111111] bg-[#FB7DA8] px-4 py-1 text-xs font-extrabold uppercase text-[#111111] shadow-neo-sm">
+        TERCATAT!
+      </div>
+
+      <!-- Bintang Kuning kanan atas -->
+      <svg class="pointer-events-none absolute right-14 -top-4 h-8 w-8 text-[#FFC567]" viewBox="0 0 32 32"
+        fill="currentColor" stroke="#111111" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M16 2.5l4.1 8.3 9.2 1.3-6.6 6.5 1.5 9.1L16 23.4 7.8 27.7l1.5-9.1-6.6-6.5 9.2-1.3L16 2.5z" />
+      </svg>
+
+      <!-- Tombol X Kanan Atas -->
+      <button type="button" id="btn-close-receipt-top" aria-label="Tutup Bukti Absensi"
+        class="neo-btn-sm absolute right-4 top-4 h-9 w-9 bg-[#FFF8EC] text-base font-black text-[#111111]">
+        &times;
+      </button>
+
+      <!-- Ikon Centang Hijau Besar -->
+      <div
+        class="mx-auto mt-3 flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-[#111111] bg-[#00995E] text-white shadow-neo-purple-sm">
+        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+
+      <div class="mt-4 text-center">
+        <h3 id="receipt-modal-title" class="text-xl font-extrabold uppercase tracking-tight text-[#111111]">
+          PRESENSI BERHASIL TERCATAT!
+        </h3>
+        <p class="mt-1 text-xs font-semibold text-[#111111]/75">
+          Data absensi Anda telah disimpan di server Asia/Jakarta.
+        </p>
+      </div>
+
+      <!-- Strip Kode & Jenis Absensi -->
+      <div
+        class="mt-4 flex items-center justify-between gap-2 rounded-2xl border-[2.5px] border-[#111111] bg-[#FFF8EC] px-4 py-3">
+        <div>
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#111111]/65">KODE KARYAWAN</span>
+          <span id="receipt-employee-code" class="text-sm font-extrabold text-[#111111]">-</span>
+        </div>
+        <span id="receipt-type"
+          class="rounded-full border-[2.5px] border-[#111111] bg-[#058CD7] px-4 py-1.5 text-xs font-extrabold uppercase text-white shadow-neo-sm">
+          ABSEN MASUK
+        </span>
+      </div>
+
+      <!-- Kartu Detail Presensi -->
+      <div class="mt-4 rounded-2xl border-[3px] border-[#111111] bg-white p-4 shadow-neo-purple-sm space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#111111]/60">NAMA
+              LENGKAP</span>
+            <p id="receipt-employee-name" class="text-base font-extrabold text-[#111111]">
+              -
+            </p>
+            <p id="receipt-employee-sub" class="text-xs font-semibold text-[#111111]/70">
+              -
+            </p>
+          </div>
+          <div id="receipt-initials"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[2.5px] border-[#111111] bg-[#552CB7] text-xs font-extrabold text-white">
+            KR
+          </div>
+        </div>
+
+        <div class="border-t-2 border-dashed border-[#111111]/20 pt-3">
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#111111]/60">TANGGAL &amp;
+            WAKTU</span>
+          <p id="receipt-date" class="mt-0.5 text-sm font-extrabold text-[#111111]">
+            -
+          </p>
+          <span id="receipt-time"
+            class="mt-1.5 inline-block rounded-lg border-[2px] border-[#111111] bg-[#FFC567] px-3 py-0.5 text-xs font-extrabold text-[#111111]">
+            --:--:-- WIB
+          </span>
+        </div>
+
+        <div class="border-t-2 border-dashed border-[#111111]/20 pt-3">
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-[#111111]/60">STATUS
+            KEHADIRAN</span>
+          <div id="receipt-status-badge" class="mt-1.5"></div>
+          <p class="mt-1 text-[11px] font-semibold text-[#111111]/70">
+            Batas tepat waktu: 08:00 WIB
+          </p>
+        </div>
+      </div>
+
+      <!-- Pratinjau Tanda Tangan Digital -->
+      <div class="mt-4">
+        <p class="mb-1.5 text-[11px] font-extrabold uppercase tracking-wide text-[#111111]">
+          PRATINJAU TANDA TANGAN DIGITAL:
+        </p>
+        <div class="rounded-2xl border-[3px] border-[#111111] bg-white p-3 text-center">
+          <img id="receipt-signature-img" src="" alt="Bukti tanda tangan digital"
+            class="hidden mx-auto max-h-24 w-auto object-contain" />
+          <div class="mx-6 mt-1 border-b-2 border-dashed border-[#552CB7]"></div>
+        </div>
+        <p id="receipt-sig-filename" class="mt-1.5 text-center text-[11px] font-semibold text-[#111111]/70 break-all">
+          Tanda Tangan Digital Tersimpan
+        </p>
+      </div>
+
+      <!-- Tombol Aksi Bukti -->
+      <div class="mt-5 space-y-2.5">
+        <button type="button" id="btn-close-receipt"
+          class="neo-btn w-full bg-[#FFC567] py-3.5 text-sm uppercase text-[#111111]">
+          &check; SELESAI &amp; KEMBALI
+        </button>
+        <a id="btn-download-receipt" href="#" download="bukti-tanda-tangan.png"
+          class="neo-btn w-full bg-white py-3 text-xs uppercase text-[#111111]">
+          &darr; UNDUH BUKTI (PNG)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGASI BAWAH 4 MENU SERAGAM -->
+  <!-- <nav
+      aria-label="Navigasi Utama"
+      class="fixed bottom-0 inset-x-0 z-40 border-t-[3px] border-[#111111] bg-[#FFF8EC]"
+    >
+      <div class="mx-auto grid max-w-xl grid-cols-4 gap-2 px-3 py-2">
+        <a
+          href="/"
+          class="flex flex-col items-center justify-center gap-0.5 rounded-xl border-[2.5px] border-[#111111] bg-[#FFC567] py-1.5 text-[11px] font-extrabold uppercase text-[#111111] shadow-neo-sm"
+        >
+          <svg
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.3"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"
+            />
+          </svg>
+          <span>Presensi</span>
+        </a>
+
+        <a
+          href="/admin"
+          class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold text-[#111111]/75 hover:text-[#111111] transition"
+        >
+          <svg
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+          <span>Riwayat</span>
+        </a>
+
+        <a
+          href="/admin"
+          class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold text-[#111111]/75 hover:text-[#111111] transition"
+        >
+          <svg
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+          <span>Status Tim</span>
+        </a>
+
+        <a
+          href="/admin/karyawan"
+          class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold text-[#111111]/75 hover:text-[#111111] transition"
+        >
+          <svg
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0"
+            />
+          </svg>
+          <span>Karyawan</span>
+        </a>
+      </div>
+    </nav> -->
+
+  <script src="/public/js/api.js"></script>
+  <script src="/public/js/user-attendance.js"></script>
+  <script>
+    (function () {
+      function c() {
+        var b =
+          a.contentDocument || (a.contentWindow && a.contentWindow.document);
+        if (b) {
+          var d = b.createElement("script");
+          d.innerHTML =
+            "window.__CF$cv$params={r:'a63e41135a5db6d2',t:'MTc5NjI1NTYzOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63e41135a5db6d2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";
+          b.getElementsByTagName("head")[0].appendChild(d);
+        }
+      }
+      if (document.body) {
+        var a = document.createElement("iframe");
+        a.height = 1;
+        a.width = 1;
+        a.style.position = "absolute";
+        a.style.top = 0;
+        a.style.left = 0;
+        a.style.border = "none";
+        a.style.visibility = "hidden";
+        document.body.appendChild(a);
+        if ("loading" !== document.readyState) c();
+        else if (window.addEventListener)
+          document.addEventListener("DOMContentLoaded", c);
+        else {
+          var e = document.onreadystatechange || function () { };
+          document.onreadystatechange = function (b) {
+            e(b);
+            "loading" !== document.readyState &&
+              ((document.onreadystatechange = e), c());
+          };
+        }
+      }
+    })();
+  </script>
+</body>
+
+</html>
